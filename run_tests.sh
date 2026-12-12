@@ -14,26 +14,24 @@ TEST_TYPE=${1:-"all"}
 
 run_test() {
     echo "[Running] $2..."
-    if python "tests/$1"; then
+    if python -m pytest "$1"; then
         echo "[OK] $2"
     else
+        test_status=$?
         echo "[FAIL] $2"
-        return 1
+        return "$test_status"
     fi
 }
 
 case $TEST_TYPE in
     all)
-        run_test "test_treedb.py" "TreeDB" || true
-        run_test "test_config.py" "Config" || true
-        run_test "test_pageindex.py" "PageIndex" || true
-        run_test "test_retriever.py" "Retriever" || true
+        run_test "tests" "Tests" || test_status=$?
         ;;
     quick)
-        run_test "test_treedb.py" "TreeDB"
+        run_test "tests/test_treedb.py" "TreeDB" || test_status=$?
         ;;
     ret)
-        run_test "test_retriever.py" "Retriever"
+        run_test "tests/test_retriever.py" "Retriever" || test_status=$?
         ;;
     *)
         echo "Usage: $0 [all|quick|ret]"
@@ -44,3 +42,5 @@ esac
 echo "=================================="
 echo "Done"
 echo "=================================="
+
+exit "${test_status:-0}"
