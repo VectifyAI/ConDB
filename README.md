@@ -304,7 +304,7 @@ ct = ContextTree("db.sqlite", llm=MyLLM())
 
 - [**PageIndex**](https://github.com/VectifyAI/PageIndex) — vectorless, reasoning-based RAG that builds hierarchical tree indexes from long documents
 - [**ChatIndex**](https://github.com/VectifyAI/ChatIndex) — tree indexing for long conversations, enabling reasoning-based retrieval over chat histories
-- [**AgentFS**](https://github.com/anthropics/agentfs) — filesystem for AI agents
+- [**AgentFS**](https://github.com/tursodatabase/agentfs) — filesystem for AI agents
 
 ### Connect with Us
 
